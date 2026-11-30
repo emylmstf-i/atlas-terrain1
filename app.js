@@ -357,3 +357,31 @@ function demarrer() {
 }
 
 if (typeof document !== "undefined") demarrer();
+
+// ---------------------------------------------------------------------------
+// Mode hors ligne : démarre le service worker (fichier ./sw.js),
+// qui garde une copie de l'appli dans le téléphone.
+// ---------------------------------------------------------------------------
+if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+  // Une copie de l'appli était déjà là : une nouvelle version vient d'être installée
+  const avaitDejaUneVersion = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (avaitDejaUneVersion) afficherBandeauMiseAJour();
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // Pas de mode hors ligne possible (ex. fichier ouvert sans serveur) : l'appli marche quand même.
+    });
+  });
+}
+
+function afficherBandeauMiseAJour() {
+  if (document.getElementById("bandeau-maj")) return;
+  const bandeau = document.createElement("button");
+  bandeau.id = "bandeau-maj";
+  bandeau.type = "button";
+  bandeau.className = "bandeau-maj";
+  bandeau.textContent = "Nouvelle version disponible : touchez ici pour l'afficher";
+  bandeau.addEventListener("click", () => window.location.reload());
+  document.body.append(bandeau);
+}
