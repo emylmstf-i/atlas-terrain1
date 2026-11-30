@@ -21,7 +21,6 @@ dans le navigateur du téléphone.
 | `app.js` | Les produits, les calculs du devis et l'enregistrement des données. |
 | `README.md` | Ce mode d'emploi. |
 | `manifest.json`, `sw.js`, icônes | L'installation sur téléphone et le mode hors ligne (voir plus bas). |
-| `manifest.json`, `sw.js`, icônes | L'installation sur téléphone et le mode hors ligne (voir plus bas). |
 
 ## Modifier les réglages
 
