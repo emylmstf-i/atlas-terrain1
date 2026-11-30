@@ -1,0 +1,183 @@
+/* Couleurs et tailles de base */
+:root {
+  --bleu: #0f4c81;
+  --bleu-clair: #e8f0f8;
+  --fond: #f4f6f8;
+  --carte: #ffffff;
+  --texte: #1c2430;
+  --gris: #5b6675;
+  --bordure: #d6dce3;
+  --rouge: #b3261e;
+  --hauteur-barre: 64px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--texte);
+  background: var(--fond);
+  /* Place libre en bas pour ne pas cacher le contenu derrière la barre d'onglets */
+  padding-bottom: calc(var(--hauteur-barre) + env(safe-area-inset-bottom) + 16px);
+}
+
+/* En-tête */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--bleu);
+  color: #fff;
+}
+.entete h1 { margin: 0; font-size: 1.25rem; }
+.marque { font-size: 0.8rem; opacity: 0.85; }
+
+main { max-width: 640px; margin: 0 auto; padding: 12px 16px; }
+
+/* Cartes */
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+ul { list-style: none; margin: 0; padding: 0; }
+.liste-produits, .lignes-devis, .liste-visites { display: grid; gap: 10px; }
+.lignes-devis { margin-bottom: 12px; }
+
+/* Catalogue */
+.produit { display: flex; align-items: center; gap: 12px; }
+.produit-image {
+  flex: none;
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  font-size: 30px;
+  background: var(--bleu-clair);
+  border-radius: 10px;
+}
+.produit-infos { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.produit-infos small { color: var(--gris); font-size: 0.8rem; }
+.prix { font-weight: 600; color: var(--bleu); }
+
+/* Boutons */
+.bouton {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bleu);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.bouton:active { transform: scale(0.98); }
+.bouton-ajout { flex: none; }
+.bouton-secondaire { background: #fff; color: var(--rouge); border: 1px solid var(--rouge); width: 100%; margin-top: 12px; }
+.bouton-lien {
+  appearance: none; border: 0; background: none;
+  color: var(--rouge); font: inherit; font-size: 0.9rem;
+  padding: 6px 0; min-height: 32px; cursor: pointer;
+}
+
+/* Champs de saisie */
+.champ { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-weight: 600; }
+.champ-ligne { flex-direction: row; align-items: center; justify-content: space-between; }
+.champ-ligne input { width: 110px; text-align: right; }
+input, textarea {
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px; /* évite le zoom automatique sur iPhone */
+  padding: 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texte);
+  width: 100%;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus, button:focus-visible { outline: 3px solid #8fb6dc; outline-offset: 1px; }
+
+/* Lignes du devis */
+.ligne-haut { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ligne-bas { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.ligne-bas input { width: 72px; text-align: center; }
+.total-ligne { margin-left: auto; font-weight: 600; }
+
+/* Totaux */
+.totaux {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--bordure);
+}
+.totaux dt { color: var(--gris); }
+.totaux dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.totaux .fort { color: var(--texte); font-weight: 700; font-size: 1.15rem; }
+
+/* Visites */
+.sous-titre { font-size: 1.05rem; margin: 20px 0 10px; }
+.visite p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.date { color: var(--gris); font-size: 0.9rem; flex: none; }
+
+.vide { color: var(--gris); text-align: center; padding: 16px 0; }
+
+/* Barre d'onglets en bas */
+.barre-onglets {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #fff;
+  border-top: 1px solid var(--bordure);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.barre-onglets button {
+  position: relative;
+  appearance: none; border: 0; background: none;
+  font: inherit; font-size: 0.8rem;
+  color: var(--gris);
+  height: var(--hauteur-barre);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  cursor: pointer;
+}
+.barre-onglets button span { font-size: 1.4rem; line-height: 1; }
+.barre-onglets button[aria-current="page"] { color: var(--bleu); font-weight: 700; background: var(--bleu-clair); }
+.pastille {
+  position: absolute;
+  top: 6px; left: calc(50% + 8px);
+  min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px;
+  background: var(--rouge); color: #fff;
+  font-size: 0.7rem; line-height: 18px; text-align: center;
+}
+
+/* Petit message de confirmation */
+.message {
+  position: fixed;
+  left: 16px; right: 16px;
+  bottom: calc(var(--hauteur-barre) + env(safe-area-inset-bottom) + 12px);
+  z-index: 20;
+  max-width: 480px; margin: 0 auto;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--texte); color: #fff;
+  text-align: center;
+}
+
+[hidden] { display: none !important; }
