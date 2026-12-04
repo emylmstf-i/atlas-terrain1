@@ -123,12 +123,54 @@ function ouvrirOnglet(nom) {
 // ---------------------------------------------------------------------------
 // Affichage : Catalogue
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Recherche dans le catalogue (par nom ou par référence)
+// ---------------------------------------------------------------------------
+
+// Met un texte en minuscules et sans accents : « Thé » devient « the »
+function normaliserTexte(texte) {
+  return texte.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+// Affiche seulement les produits qui contiennent le texte recherché
+function filtrerCatalogue(texte) {
+  const cherche = normaliserTexte(texte.trim());
+  let trouves = 0;
+  document.querySelectorAll("#liste-produits .produit").forEach((li) => {
+    const visible = li.dataset.recherche.includes(cherche);
+    li.hidden = !visible;
+    if (visible) trouves += 1;
+  });
+  const message = document.getElementById("aucun-produit");
+  message.hidden = trouves > 0;
+  message.textContent = "Aucun produit ne correspond à « " + texte.trim() + " ».";
+  document.getElementById("effacer-recherche").hidden = texte === "";
+}
+
+function brancherRecherche() {
+  const champ = document.getElementById("recherche-produit");
+  champ.addEventListener("input", () => filtrerCatalogue(champ.value));
+  document.getElementById("effacer-recherche").addEventListener("click", () => {
+    champ.value = "";
+    filtrerCatalogue("");
+    champ.focus();
+  });
+  // Touche « Rechercher » du clavier : on referme le clavier pour voir les résultats
+  champ.addEventListener("keydown", (e) => { if (e.key === "Enter") champ.blur(); });
+  // Le champ reste visible sous l'en-tête quand on fait défiler la liste
+  const entete = document.querySelector(".entete");
+  const ajuster = () => document.documentElement.style.setProperty("--hauteur-entete", entete.offsetHeight + "px");
+  ajuster();
+  window.addEventListener("resize", ajuster);
+}
+
 function afficherCatalogue() {
   const liste = document.getElementById("liste-produits");
   liste.innerHTML = "";
   for (const produit of PRODUITS) {
     const li = document.createElement("li");
     li.className = "produit carte";
+    li.dataset.recherche = normaliserTexte(produit.nom + " " + produit.ref);
 
     const image = document.createElement("span");
     image.className = "produit-image";
@@ -351,9 +393,38 @@ function demarrer() {
   });
 
   afficherCatalogue();
+  brancherRecherche();
   afficherDevis();
   brancherFormulaireVisite();
   afficherVisites();
 }
 
 if (typeof document !== "undefined") demarrer();
+
+// ---------------------------------------------------------------------------
+// Mode hors ligne : démarre le service worker (fichier ./sw.js),
+// qui garde une copie de l'appli dans le téléphone.
+// ---------------------------------------------------------------------------
+if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+  // Une copie de l'appli était déjà là : une nouvelle version vient d'être installée
+  const avaitDejaUneVersion = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (avaitDejaUneVersion) afficherBandeauMiseAJour();
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // Pas de mode hors ligne possible (ex. fichier ouvert sans serveur) : l'appli marche quand même.
+    });
+  });
+}
+
+function afficherBandeauMiseAJour() {
+  if (document.getElementById("bandeau-maj")) return;
+  const bandeau = document.createElement("button");
+  bandeau.id = "bandeau-maj";
+  bandeau.type = "button";
+  bandeau.className = "bandeau-maj";
+  bandeau.textContent = "Nouvelle version disponible : touchez ici pour l'afficher";
+  bandeau.addEventListener("click", () => window.location.reload());
+  document.body.append(bandeau);
+}
