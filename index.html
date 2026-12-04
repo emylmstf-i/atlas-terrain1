@@ -39,8 +39,9 @@
       <div id="bloc-totaux" class="carte">
         <label class="champ champ-ligne" for="remise">
           <span>Remise (%)</span>
-          <input id="remise" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0">
+          <input id="remise" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-describedby="erreur-remise">
         </label>
+        <p id="erreur-remise" class="erreur" role="alert" hidden></p>
         <dl class="totaux">
           <dt>Sous-total HT</dt><dd id="total-brut">0,00 MAD</dd>
           <dt>Remise</dt><dd id="total-remise">0,00 MAD</dd>

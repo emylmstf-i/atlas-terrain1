@@ -25,6 +25,7 @@ dans le navigateur du téléphone.
 ## Modifier les réglages
 
 - **Taux de TVA** : dans `app.js`, ligne 4, `const TAUX_TVA = 0.20;`. C'est le seul endroit où il est défini.
+- **Remise maximale** : dans `app.js`, ligne 7, `const REMISE_MAX = 15;`. Au-delà, la remise est refusée avec un message. Les remises négatives et les quantités nulles, négatives ou à virgule sont aussi refusées.
 - **Produits** : dans `app.js`, la liste `PRODUITS`. Les prix y sont écrits en centimes : `4500` = 45,00 MAD.
 
 ## Règle de calcul
