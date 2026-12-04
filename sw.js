@@ -5,7 +5,7 @@
 // À AUGMENTER À CHAQUE MISE À JOUR (atlas-v1 -> atlas-v2 -> atlas-v3...).
 // C'est ce changement qui dit aux téléphones de télécharger la nouvelle version.
 // =====================================================================
-const VERSION_CACHE = "atlas-v1";
+const VERSION_CACHE = "atlas-v2";
 
 // Tous les fichiers de l'appli, gardés dans le téléphone pour le mode avion.
 // Chemins relatifs : ils fonctionnent quel que soit le dossier de publication.

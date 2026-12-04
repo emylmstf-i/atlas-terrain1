@@ -28,6 +28,13 @@
   <main>
     <!-- Onglet 1 : Catalogue -->
     <section id="onglet-catalogue" class="onglet" aria-labelledby="bouton-catalogue">
+      <div class="recherche" role="search">
+        <span class="recherche-loupe" aria-hidden="true">🔍</span>
+        <input id="recherche-produit" type="search" placeholder="Rechercher un produit (nom ou référence)"
+               aria-label="Rechercher un produit par nom ou référence" autocomplete="off" enterkeyhint="search">
+        <button id="effacer-recherche" type="button" class="recherche-effacer" aria-label="Effacer la recherche" hidden>✕</button>
+      </div>
+      <p id="aucun-produit" class="vide" role="status" hidden></p>
       <ul id="liste-produits" class="liste-produits"></ul>
     </section>
 

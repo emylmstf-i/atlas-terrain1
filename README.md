@@ -8,7 +8,7 @@ dans le navigateur du téléphone.
 
 | Onglet | Ce qu'on y fait |
 |---|---|
-| 📦 Catalogue | Voir les 10 produits (référence, nom, prix HT) et les ajouter au devis. |
+| 📦 Catalogue | Voir les 10 produits (référence, nom, prix HT), les retrouver avec la recherche (par nom ou référence, sans tenir compte des majuscules ni des accents) et les ajouter au devis. |
 | 🧾 Devis | Régler les quantités et la remise en %. On y lit le total HT, la TVA à 20 % et le total TTC. |
 | 📝 Visites | Saisir le client, la date et le compte rendu, puis enregistrer. La liste s'affiche en dessous. |
 
