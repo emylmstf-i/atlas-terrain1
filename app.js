@@ -3,6 +3,13 @@
 // Taux de TVA appliqué aux devis (20 %). C'est le SEUL endroit où il est défini.
 const TAUX_TVA = 0.20;
 
+// Remise maximale qu'un commercial peut accorder, en % (au-delà : accord du directeur commercial).
+const REMISE_MAX = 15;
+const MESSAGE_REMISE_MAX =
+  "Remise maximale autorisée : " + REMISE_MAX + " %. Au-delà, demandez l'accord du directeur commercial.";
+const MESSAGE_REMISE_NEGATIVE = "La remise ne peut pas être négative.";
+const MESSAGE_QUANTITE = "Quantité refusée : saisissez un nombre entier, au moins 1.";
+
 // Règle d'arrondi : on arrondit au centime à CHAQUE étape
 // (ligne, remise, total HT, TVA, total TTC).
 // Tous les calculs se font en centimes (nombres entiers) pour éviter les erreurs de virgule.
@@ -70,6 +77,14 @@ function afficherMessage(texte) {
   minuterieMessage = setTimeout(() => { zone.hidden = true; }, 2500);
 }
 
+// Affiche (ou efface) un message d'erreur sous un champ de saisie
+function afficherErreur(champ, zone, message) {
+  zone.textContent = message || "";
+  zone.hidden = !message;
+  if (message) champ.setAttribute("aria-invalid", "true");
+  else champ.removeAttribute("aria-invalid");
+}
+
 function trouverProduit(ref) {
   return PRODUITS.find((p) => p.ref === ref);
 }
@@ -93,11 +108,28 @@ function calculerDevis(lignes, remisePourcent) {
 }
 
 // ---------------------------------------------------------------------------
+// Contrôle des saisies : renvoie le message d'erreur, ou null si la valeur est acceptée
+// ---------------------------------------------------------------------------
+function verifierRemise(valeur) {
+  if (typeof valeur !== "number" || !Number.isFinite(valeur)) return MESSAGE_REMISE_NEGATIVE;
+  if (valeur < 0) return MESSAGE_REMISE_NEGATIVE;
+  if (valeur > REMISE_MAX) return MESSAGE_REMISE_MAX;
+  return null;
+}
+
+function verifierQuantite(valeur) {
+  if (!Number.isInteger(valeur) || valeur < 1) return MESSAGE_QUANTITE;
+  return null;
+}
+
+// ---------------------------------------------------------------------------
 // État de l'application (chargé depuis le téléphone)
 // ---------------------------------------------------------------------------
 let devis = lireStockage(CLE_DEVIS, { lignes: [], remise: 0 });
 if (!devis || !Array.isArray(devis.lignes)) devis = { lignes: [], remise: 0 };
-devis.lignes = devis.lignes.filter((l) => trouverProduit(l.ref));
+devis.lignes = devis.lignes.filter((l) => trouverProduit(l.ref) && verifierQuantite(l.quantite) === null);
+// Un devis enregistré avant cette règle peut contenir une remise devenue interdite : on la remet à 0.
+if (verifierRemise(devis.remise) !== null) devis.remise = 0;
 
 let visites = lireStockage(CLE_VISITES, []);
 if (!Array.isArray(visites)) visites = [];
@@ -250,18 +282,26 @@ function afficherDevis() {
     const totalLigne = document.createElement("span");
     totalLigne.className = "total-ligne";
     totalLigne.textContent = formaterMontant(produit.prixCentimes * ligne.quantite);
+    const erreurQuantite = document.createElement("p");
+    erreurQuantite.className = "erreur";
+    erreurQuantite.setAttribute("role", "alert");
+    erreurQuantite.hidden = true;
     quantite.addEventListener("input", () => {
-      const q = Math.floor(Number(quantite.value));
-      if (!Number.isFinite(q) || q < 1) return;   // on attend une quantité valide
+      if (quantite.value === "" && quantite.validity.valid) return; // champ en cours de saisie
+      const q = Number(quantite.value);
+      const erreur = quantite.validity.badInput ? MESSAGE_QUANTITE : verifierQuantite(q);
+      afficherErreur(quantite, erreurQuantite, erreur);
+      if (erreur) return;   // quantité refusée : on garde l'ancienne
       ligne.quantite = q;
       totalLigne.textContent = formaterMontant(produit.prixCentimes * q);
       enregistrerDevis();
       afficherTotaux();
     });
+    // En quittant le champ, il réaffiche la dernière quantité acceptée
     quantite.addEventListener("change", () => { quantite.value = ligne.quantite; });
     bas.append(pu, quantite, totalLigne);
 
-    li.append(haut, bas);
+    li.append(haut, bas, erreurQuantite);
     liste.append(li);
   }
 
@@ -377,13 +417,20 @@ function demarrer() {
     bouton.addEventListener("click", () => ouvrirOnglet(bouton.dataset.onglet));
   });
 
-  document.getElementById("remise").addEventListener("input", (e) => {
-    const valeur = Number(String(e.target.value).replace(",", "."));
-    if (!Number.isFinite(valeur) || valeur < 0 || valeur > 100) return;
-    devis.remise = valeur;
+  const champRemise = document.getElementById("remise");
+  const erreurRemise = document.getElementById("erreur-remise");
+  champRemise.max = String(REMISE_MAX);
+  champRemise.addEventListener("input", () => {
+    const valeur = Number(String(champRemise.value).replace(",", "."));
+    const erreur = champRemise.validity.badInput ? MESSAGE_REMISE_NEGATIVE : verifierRemise(valeur);
+    afficherErreur(champRemise, erreurRemise, erreur);
+    // Remise refusée : elle n'est pas appliquée, le devis repasse sans remise.
+    devis.remise = erreur ? 0 : valeur;
     enregistrerDevis();
     afficherTotaux();
   });
+  // En quittant le champ, il réaffiche la remise réellement appliquée
+  champRemise.addEventListener("change", () => { champRemise.value = devis.remise; });
 
   document.getElementById("vider-devis").addEventListener("click", () => {
     if (!confirm("Vider tout le devis ?")) return;

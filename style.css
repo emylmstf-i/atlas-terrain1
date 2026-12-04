@@ -206,6 +206,19 @@ input:focus, textarea:focus, button:focus-visible { outline: 3px solid #8fb6dc; 
   cursor: pointer;
 }
 
+/* Message d'erreur sous un champ (remise ou quantité refusée) */
+.erreur {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fdecea;
+  color: var(--rouge);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.ligne .erreur { margin: 8px 0 0; }
+input[aria-invalid="true"] { border-color: var(--rouge); outline: 2px solid var(--rouge); }
+
 /* Bandeau « Nouvelle version disponible » */
 .bandeau-maj {
   position: fixed;
