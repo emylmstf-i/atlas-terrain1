@@ -1,0 +1,17 @@
+{
+  "name": "Atlas Terrain",
+  "short_name": "Atlas",
+  "description": "Catalogue, devis et visites pour les commerciaux terrain d'Atlas Distribution.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0f4c81",
+  "background_color": "#f4f6f8",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
