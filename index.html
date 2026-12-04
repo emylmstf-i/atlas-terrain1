@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Atlas Terrain</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="entete">
+    <h1 id="titre-onglet">Catalogue</h1>
+    <span class="marque">Atlas Distribution</span>
+  </header>
+
+  <main>
+    <!-- Onglet 1 : Catalogue -->
+    <section id="onglet-catalogue" class="onglet" aria-labelledby="bouton-catalogue">
+      <ul id="liste-produits" class="liste-produits"></ul>
+    </section>
+
+    <!-- Onglet 2 : Devis -->
+    <section id="onglet-devis" class="onglet" aria-labelledby="bouton-devis" hidden>
+      <p id="devis-vide" class="vide">Le devis est vide. Ajoutez des produits depuis l'onglet Catalogue.</p>
+      <ul id="lignes-devis" class="lignes-devis"></ul>
+
+      <div id="bloc-totaux" class="carte">
+        <label class="champ champ-ligne" for="remise">
+          <span>Remise (%)</span>
+          <input id="remise" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0">
+        </label>
+        <dl class="totaux">
+          <dt>Sous-total HT</dt><dd id="total-brut">0,00 MAD</dd>
+          <dt>Remise</dt><dd id="total-remise">0,00 MAD</dd>
+          <dt>Total HT</dt><dd id="total-ht">0,00 MAD</dd>
+          <dt id="libelle-tva">TVA</dt><dd id="total-tva">0,00 MAD</dd>
+          <dt class="fort">Total TTC</dt><dd id="total-ttc" class="fort">0,00 MAD</dd>
+        </dl>
+        <button id="vider-devis" type="button" class="bouton bouton-secondaire">Vider le devis</button>
+      </div>
+    </section>
+
+    <!-- Onglet 3 : Visites -->
+    <section id="onglet-visites" class="onglet" aria-labelledby="bouton-visites" hidden>
+      <form id="form-visite" class="carte">
+        <label class="champ" for="visite-client">
+          <span>Nom du client</span>
+          <input id="visite-client" type="text" required maxlength="100" autocomplete="off">
+        </label>
+        <label class="champ" for="visite-date">
+          <span>Date</span>
+          <input id="visite-date" type="date" required>
+        </label>
+        <label class="champ" for="visite-cr">
+          <span>Compte rendu</span>
+          <textarea id="visite-cr" rows="4" required maxlength="2000"></textarea>
+        </label>
+        <button type="submit" class="bouton">Enregistrer la visite</button>
+      </form>
+
+      <h2 class="sous-titre">Visites enregistrées</h2>
+      <p id="visites-vide" class="vide">Aucune visite enregistrée pour le moment.</p>
+      <ul id="liste-visites" class="liste-visites"></ul>
+    </section>
+  </main>
+
+  <!-- Barre d'onglets en bas de l'écran -->
+  <nav class="barre-onglets" aria-label="Onglets">
+    <button id="bouton-catalogue" type="button" data-onglet="catalogue" aria-current="page">
+      <span aria-hidden="true">📦</span>Catalogue
+    </button>
+    <button id="bouton-devis" type="button" data-onglet="devis">
+      <span aria-hidden="true">🧾</span>Devis<b id="pastille-devis" class="pastille" hidden></b>
+    </button>
+    <button id="bouton-visites" type="button" data-onglet="visites">
+      <span aria-hidden="true">📝</span>Visites
+    </button>
+  </nav>
+
+  <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
